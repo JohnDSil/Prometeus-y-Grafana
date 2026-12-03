@@ -89,6 +89,7 @@ flowchart LR
 ├── 6.Consultas_y_Paneles.md                 # PromQL y creación de dashboards
 ├── 7.Alertas_con_Gmail.md                   # Sistema de alertas y notificaciones SMTP
 ├── 8.Tarea_Monitorizacion_MariaDB.md        # Práctica de monitorización de MariaDB
+├── dashboards/                              # Dashboards exportados en formato JSON
 ├── img/                                     # Capturas de pantalla y diagramas
 ├── LICENSE                                  # Licencia GNU General Public License v3.0
 └── README.md                                # Portada y documentación general
