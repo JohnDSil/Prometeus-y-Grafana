@@ -26,6 +26,7 @@ flowchart LR
     subgraph Servidores ["Servidores a Monitorizar (Nodos)"]
         NE["Node Exporter<br/>(Puerto 9100)"]
         ME["MySQL/MariaDB Exporter<br/>(Puerto 9104)"]
+        WE["NGINX Exporter<br/>(Puerto 9113)"]
     end
 
     subgraph Core ["Servidor de Monitorización Central"]
@@ -40,6 +41,7 @@ flowchart LR
 
     NE -- "Pull /metrics" --> PROM
     ME -- "Pull /metrics" --> PROM
+    WE -- "Pull /metrics" --> PROM
     PROM -- "PromQL Query" --> GRAF
     PROM -- "Trigger Alert" --> ALERT
     GRAF -. "Grafana Alerting" .-> GMAIL
@@ -61,6 +63,7 @@ flowchart LR
 | **06** | [**Consultas PromQL y Diseño de Paneles**](6.Consultas_y_Paneles.md) | Creación de consultas avanzadas con `rate()`, agregaciones, variables de plantilla y diseño de dashboards desde cero. | [📖 Ver Unidad 6](6.Consultas_y_Paneles.md) |
 | **07** | [**Alertas con Gmail**](7.Alertas_con_Gmail.md) | Configuración de contraseñas de aplicación de Google, servidor SMTP en Grafana y reglas de alerta para incidentes. | [📖 Ver Unidad 7](7.Alertas_con_Gmail.md) |
 | **08** | [**Tarea: Monitorización de MariaDB**](8.Tarea_Monitorizacion_MariaDB.md) | Instalación de `mysqld_exporter`, usuario con permisos de métricas en MariaDB, integración y panel de control. | [📖 Ver Unidad 8](8.Tarea_Monitorizacion_MariaDB.md) |
+| **09** | [**Monitorización de un Servidor Web (Nginx)**](9.Monitorizacion_de_un_servidor_web.md) | Despliegue de Nginx con `stub_status`, `prometheus-nginx-exporter`, dashboard ID 12708, prueba HTTP con `ab` y alerta de caída por Gmail. | [📖 Ver Unidad 9](9.Monitorizacion_de_un_servidor_web.md) |
 
 ---
 
@@ -72,6 +75,7 @@ flowchart LR
 | **Grafana** | `3000` | N/A | Interfaz visual interactiva y generación de alertas. |
 | **Node Exporter** | `9100` | `/metrics` | Agente del sistema operativo (CPU, RAM, discos, red). |
 | **MySQL / MariaDB Exporter** | `9104` | `/metrics` | Agente de rendimiento para el motor de base de datos. |
+| **NGINX Exporter** | `9113` | `/metrics` | Agente de métricas HTTP y conexiones del servidor web Nginx. |
 | **Alertmanager** | `9093` | `/metrics` | Gestor y enrutador de alertas de Prometheus (opcional). |
 
 ---
@@ -89,6 +93,7 @@ flowchart LR
 ├── 6.Consultas_y_Paneles.md                 # PromQL y creación de dashboards
 ├── 7.Alertas_con_Gmail.md                   # Sistema de alertas y notificaciones SMTP
 ├── 8.Tarea_Monitorizacion_MariaDB.md        # Práctica de monitorización de MariaDB
+├── 9.Monitorizacion_de_un_servidor_web.md   # Monitorización de servidor web Nginx + alertas
 ├── dashboards/                              # Dashboards exportados en formato JSON
 ├── img/                                     # Capturas de pantalla y diagramas
 ├── LICENSE                                  # Licencia GNU General Public License v3.0
